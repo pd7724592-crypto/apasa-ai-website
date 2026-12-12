@@ -440,17 +440,18 @@ function loadChatHistory() {
   }
 }
 
-window.addEventListener("load", loadChatHistory);
+window.addEventListener("load", function() {
+  loadChatHistory();
 
-document.getElementById("user-message").addEventListener(
-  "keydown",
-  function(event) {
+  const input = document.getElementById("user-message");
+
+  input.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
       event.preventDefault();
       sendMessage();
     }
-  }
-);
+  });
+});
 
 function toggleSidebar() {
   const panel = document.getElementById("history-panel");
