@@ -386,11 +386,13 @@ function openChat(id) {
     chatBox.appendChild(item);
   });
 
-  if (chat.messages.length === 0) {
+    if (chat.messages.length === 0) {
     chatBox.textContent = "🤖 ÃPASA AI: नमस्ते! नई बातचीत शुरू करें।";
   }
-}
 
+  document.getElementById("history-panel")
+    .classList.remove("sidebar-open");
+}
 function startNewChat() {
   activeChatId = Date.now().toString();
 
