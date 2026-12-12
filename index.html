@@ -278,7 +278,7 @@ regenerateButton.onclick = async function() {
       throw new Error(result.error || "Request failed");
     }
 
-    aiText.textContent = "ÃPASA AI: " + result.reply;
+    aiText.textContent = "🤖 ÃPASA AI: " + result.reply;
 
     const chat = apasaChats.find(c => c.id === activeChatId);
 
