@@ -102,10 +102,31 @@ footer{text-align:center;color:#8290ac;padding:30px;font-size:12px}
   border-radius: 16px !important;
 }
 
+/* ÃPASA AI Sidebar */
+#history-panel {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 280px !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  background: #101426 !important;
+  border-radius: 0 18px 18px 0 !important;
+  z-index: 1000;
+  overflow-y: auto;
+  transform: translateX(-110%);
+  transition: transform 0.3s ease;
+}
+
+#history-panel.sidebar-open {
+  transform: translateX(0);
+}
+  
 </style>
 </head>
 <body>
-<header><div class="logo">ÃPASA AI</div><div class="tag">YOUR AI WORLD ✨</div></header>
+<header><button onclick="toggleSidebar()" style="background:#252d45;color:white;border:0;padding:10px;border-radius:8px;">☰</button><div class="logo">ÃPASA AI</div><div class="tag">YOUR AI WORLD ✨</div></header>
 <main>
 <section class="hero">
 <div>✨ WELCOME TO THE FUTURE</div>
@@ -431,7 +452,10 @@ document.getElementById("user-message").addEventListener(
   }
 );
 
-
+function toggleSidebar() {
+  const panel = document.getElementById("history-panel");
+  panel.classList.toggle("sidebar-open");
+  }
 </script>
 
 
