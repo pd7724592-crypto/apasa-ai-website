@@ -383,7 +383,7 @@ function openChat(id) {
 
   activeChatId = id;
   localStorage.setItem("apasaActiveChatId", id);
-
+renderHistory();
   const chatBox = document.getElementById("chat-box");
   chatBox.innerHTML = "";
 
