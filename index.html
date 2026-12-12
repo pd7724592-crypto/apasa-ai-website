@@ -308,17 +308,17 @@ function renderHistory() {
 btn.style.fontWeight = "bold";
 btn.style.cursor = "pointer";
 btn.style.transition = "0.2s";
+  
+    btn.style.cssText =
+      "display:block;width:100%;padding:10px;margin:6px 0;background:#252d45;color:white;border:0;border-radius:8px;text-align:left;";
+
 if (chat.id === activeChatId) {
   btn.style.background = "#7564ed";
   btn.style.border = "1px solid #b9a5ff";
 } else {
   btn.style.background = "#252d45";
   btn.style.border = "1px solid transparent";
-    }
-  
-    btn.style.cssText =
-      "display:block;width:100%;padding:10px;margin:6px 0;background:#252d45;color:white;border:0;border-radius:8px;text-align:left;";
-
+}
     btn.onclick = () => openChat(chat.id);
     
     const del = document.createElement("button");
