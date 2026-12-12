@@ -212,7 +212,7 @@ saveChatHistory("You", message);
   "background:#202a40;color:#e5e7eb;padding:12px 16px;border-radius:16px 16px 16px 2px;margin:12px auto 12px 0;max-width:80%;width:fit-content;";
   aiText.innerHTML = 'ÃPASA AI: सोच रहा है <span class="typing"><span>.</span><span>.</span><span>.</span></span>';
   chatBox.appendChild(aiText);
-
+chatBox.scrollTop = chatBox.scrollHeight;
   input.value = "";
 
   try {
