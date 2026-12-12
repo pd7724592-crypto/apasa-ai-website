@@ -303,21 +303,18 @@ function renderHistory() {
   apasaChats.forEach(chat => {
     const btn = document.createElement("button");
     btn.textContent = "💬 " + chat.title;
-    if (chat.id === activeChatId) {
+    
+    btn.style.fontSize = "15px";
+btn.style.fontWeight = "bold";
+btn.style.cursor = "pointer";
+btn.style.transition = "0.2s";
+if (chat.id === activeChatId) {
   btn.style.background = "#7564ed";
   btn.style.border = "1px solid #b9a5ff";
 } else {
   btn.style.background = "#252d45";
   btn.style.border = "1px solid transparent";
     }
-    btn.style.fontSize = "15px";
-btn.style.fontWeight = "bold";
-btn.style.cursor = "pointer";
-btn.style.transition = "0.2s";
-btn.onmouseover = () => {
-  btn.style.background = "#433878";
-};
-btn.onmouseout = () => {
   btn.style.background = "#252d45";
 };
     btn.style.cssText =
