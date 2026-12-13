@@ -232,6 +232,41 @@ footer{text-align:center;color:#8290ac;padding:30px;font-size:12px}
   </div>
 </div>
 </main>
+  <section id="video-tool" hidden>
+  <h2>🎬 Script-to-Video AI</h2>
+  <p>Turn your script into a video with ÃPASA AI.</p>
+
+  <textarea id="video-script" rows="7"
+    placeholder="अपनी वीडियो की पूरी स्क्रिप्ट यहाँ लिखें..."></textarea>
+
+  <label>Video Format:</label>
+  <select id="video-format">
+    <option value="9:16">Shorts (9:16)</option>
+    <option value="16:9">Landscape (16:9)</option>
+  </select>
+
+  <p>
+    <label>
+      <input type="checkbox" id="video-subtitles" checked>
+      Subtitles
+    </label>
+  </p>
+
+  <p>
+    <label>
+      <input type="checkbox" id="video-voice" checked>
+      Voiceover
+    </label>
+  </p>
+
+  <button onclick="generateVideoPreview()">Prepare Video</button>
+  <button onclick="closeVideoTool()">Back</button>
+
+  <p id="video-status"></p>
+  <p style="color:#888;font-size:12px;">
+    Video generation service is not connected yet.
+  </p>
+  </section>
 <footer>© 2026 ÃPASA AI</footer>
 <script>
 function ask(){
@@ -684,7 +719,31 @@ function formatAnswer(text) {
 
   return text;
 }
-  
+  function openVideoTool() {
+  const section = document.getElementById("video-tool");
+  section.hidden = false;
+  section.scrollIntoView({ behavior: "smooth" });
+}
+
+function closeVideoTool() {
+  document.getElementById("video-tool").hidden = true;
+}
+
+function generateVideoPreview() {
+  const script = document.getElementById("video-script").value.trim();
+  const format = document.getElementById("video-format").value;
+
+  const status = document.getElementById("video-status");
+
+  if (!script) {
+    status.textContent = "Please enter your video script first.";
+    return;
+  }
+
+  status.textContent =
+    "Your script is ready! Format: " + format +
+    ". Video generation service is not connected yet.";
+    }
 </script>
 
 
