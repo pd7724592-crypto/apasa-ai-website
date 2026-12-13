@@ -764,7 +764,11 @@ async function generateVideoPreview() {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ script: script })
+        
+        body: JSON.stringify({
+  script: script,
+  duration: duration
+}
       }
     );
 
