@@ -522,10 +522,11 @@ function formatAnswer(text) {
     function(match, lang, code) {
       const i = blocks.length;
       blocks.push(
-        '<pre style="background:#080d1c;padding:15px;border-radius:12px;overflow-x:auto;color:#b9a5ff;"><code>' +
-        escapeHTML(code.trimEnd()) +
-        '</code></pre>'
-      );
+  '<button type="button" onclick="navigator.clipboard.writeText(this.nextElementSibling.innerText).then(()=>{this.textContent=\'Copied!\' }).catch(()=>{this.textContent=\'Copy failed\'})">📋 Copy Code</button>' +
+  '<pre style="background:#080d1c;padding:15px;border-radius:12px;overflow-x:auto;color:#b9a5ff;"><code>' +
+  escapeHTML(code.trimEnd()) +
+  '</code></pre>'
+);
       return "CODEBLOCK" + i + "TOKEN";
     }
   );
