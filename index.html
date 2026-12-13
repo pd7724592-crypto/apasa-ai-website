@@ -165,7 +165,42 @@ footer{text-align:center;color:#8290ac;padding:30px;font-size:12px}
 }
 
 /* यहाँ नया CSS Paste करना है */
+#video-tool {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 22px;
+  background: #151b2d;
+  border: 1px solid #8055e8;
+  border-radius: 16px;
+  color: white;
+}
 
+#video-tool textarea,
+#video-tool select {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #8055e8;
+  background: #090d19;
+  color: white;
+  font-size: 15px;
+}
+
+#video-tool button {
+  padding: 12px 18px;
+  margin: 8px 5px 0 0;
+  border: 0;
+  border-radius: 10px;
+  background: #8055e8;
+  color: white;
+  cursor: pointer;
+}
+
+#video-status {
+  margin-top: 15px;
+  color: #c4b5fd;
+}
 </style>
 </head>
 <body>
@@ -189,6 +224,12 @@ footer{text-align:center;color:#8290ac;padding:30px;font-size:12px}
 <div class="tool"><div class="emoji">🎙️</div><h3>AI Voice</h3><p>Voice assistant tools.</p><button onclick="choose('AI Voice')">Explore</button></div>
 <div class="tool"><div class="emoji">✍️</div><h3>AI Writer</h3><p>Writing assistance.</p><button onclick="choose('AI Writer')">Explore</button></div>
 <div class="tool"><div class="emoji">🌐</div><h3>Translator</h3><p>Language translation.</p><button onclick="choose('Translator')">Explore</button></div>
+  <div class="tool">
+  <div class="emoji">🎬</div>
+  <h3>Script-to-Video AI</h3>
+  <p>Turn your script into a video.</p>
+  <button onclick="openVideoTool()">Create Video</button>
+  </div>
 </div>
 </main>
 <footer>© 2026 ÃPASA AI</footer>
