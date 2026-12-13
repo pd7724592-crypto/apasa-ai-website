@@ -736,10 +736,10 @@ function closeVideoTool() {
   document.getElementById("video-tool").hidden = true;
 }
 
-function generateVideoPreview() {
+
+async function generateVideoPreview() {
   const script = document.getElementById("video-script").value.trim();
   const format = document.getElementById("video-format").value;
-
   const status = document.getElementById("video-status");
 
   if (!script) {
@@ -747,10 +747,36 @@ function generateVideoPreview() {
     return;
   }
 
-  status.textContent =
-    "Your script is ready! Format: " + format +
-    ". Video generation service is not connected yet.";
+  status.textContent = "AI is preparing your video scenes...";
+
+  try {
+    const response = await fetch(
+      "https://apasa-ai-backend.onrender.com/video/prepare",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ script: script })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Something went wrong");
     }
+
+    status.textContent =
+      "Video format: " + format + "\n\n" +
+      data.storyboard;
+
+  } catch (error) {
+    status.textContent =
+      "AI Error: " + error.message;
+  }
+}
+  
 </script>
 
 
