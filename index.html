@@ -506,18 +506,53 @@ function toggleSidebar() {
   const panel = document.getElementById("history-panel");
   panel.classList.toggle("sidebar-open");
   }
-  function formatAnswer(text) {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
+  
+function formatAnswer(text) {
+  const blocks = [];
+
+  function escapeHTML(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  text = String(text).replace(
+    /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g,
+    function(match, lang, code) {
+      const i = blocks.length;
+      blocks.push(
+        '<pre style="background:#080d1c;padding:15px;border-radius:12px;overflow-x:auto;color:#b9a5ff;"><code>' +
+        escapeHTML(code.trimEnd()) +
+        '</code></pre>'
+      );
+      return "CODEBLOCK" + i + "TOKEN";
+    }
+  );
+
+  text = text.replace(/`([^`]+)`/g, function(match, code) {
+    const i = blocks.length;
+    blocks.push("<code>" + escapeHTML(code) + "</code>");
+    return "CODEBLOCK" + i + "TOKEN";
+  });
+
+  text = escapeHTML(text);
+
+  text = text
     .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
     .replace(/^### (.*$)/gm, "<h3>$1</h3>")
     .replace(/^## (.*$)/gm, "<h2>$1</h2>")
     .replace(/^# (.*$)/gm, "<h2>$1</h2>")
     .replace(/^- (.*$)/gm, "• $1<br>")
     .replace(/\n/g, "<br>");
-  }
+
+  blocks.forEach(function(block, i) {
+    text = text.replace("CODEBLOCK" + i + "TOKEN", block);
+  });
+
+  return text;
+}
+  
 </script>
 
 
