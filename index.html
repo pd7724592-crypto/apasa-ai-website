@@ -721,9 +721,16 @@ function formatAnswer(text) {
 }
   function openVideoTool() {
   const section = document.getElementById("video-tool");
+
+  if (!section) {
+    alert("Video section not found!");
+    return;
+  }
+
   section.hidden = false;
+  section.style.display = "block";
   section.scrollIntoView({ behavior: "smooth" });
-}
+  }
 
 function closeVideoTool() {
   document.getElementById("video-tool").hidden = true;
