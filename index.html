@@ -746,6 +746,7 @@ function closeVideoTool() {
 async function generateVideoPreview() {
   const script = document.getElementById("video-script").value.trim();
   const format = document.getElementById("video-format").value;
+  const duration = document.getElementById("video-duration").value;
   const status = document.getElementById("video-status");
 
   if (!script) {
