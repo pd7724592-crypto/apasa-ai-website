@@ -765,12 +765,14 @@ async function generateVideoPreview() {
           "Content-Type": "application/json"
         },
         
-        body: JSON.stringify({
+        
+body: JSON.stringify({
   script: script,
   duration: duration
-}
+})
       }
     );
+    
 
     const data = await response.json();
 
