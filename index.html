@@ -273,13 +273,81 @@ footer{text-align:center;color:#8290ac;padding:30px;font-size:12px}
     Video generation service is not connected yet.
   </p>
   </section>
+  
+<section id="image-tool" hidden style="max-width:700px;margin:30px auto;padding:22px;background:#151b2d;border:1px solid #8055e8;border-radius:16px;color:white;">
+  <h2>🎨 ÃPASA AI Image Generator</h2>
+  <p>Describe the image you want to create.</p>
+
+  <textarea id="image-prompt" rows="5" placeholder="Describe your image..." style="width:100%;padding:14px;background:#090d19;color:white;border:1px solid #8055e8;border-radius:10px;"></textarea>
+
+  <button onclick="generateImage()" style="padding:12px 20px;margin-top:12px;background:#8055e8;color:white;border:0;border-radius:10px;">
+    Generate Image
+  </button>
+
+  <p id="image-status"></p>
+  <img id="generated-image" alt="Generated image" style="display:none;width:100%;border-radius:12px;margin-top:15px;">
+
+  <button onclick="document.getElementById('image-tool').hidden=true">Back</button>
+</section>
+  
 <footer>© 2026 ÃPASA AI</footer>
 <script>
 function ask(){
 let q=document.getElementById('question').value.trim();
 document.getElementById('reply').textContent=q?'Your question: '+q+' — AI connection coming soon!':'Please type a question first.';
 }
-function choose(name){alert(name+' section is coming soon!');}
+
+function choose(name) {
+  if (name === "AI Image") {
+    const section = document.getElementById("image-tool");
+    section.hidden = false;
+    section.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  alert(name + " section is coming soon!");
+}
+  
+async function generateImage() {
+  const prompt = document.getElementById("image-prompt").value.trim();
+  const status = document.getElementById("image-status");
+  const image = document.getElementById("generated-image");
+
+  if (!prompt) {
+    status.textContent = "Please enter an image description.";
+    return;
+  }
+
+  status.textContent = "Generating image... Please wait.";
+  image.style.display = "none";
+
+  try {
+    const response = await fetch(
+      "https://apasa-ai-backend.onrender.com/image/generate",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ prompt })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.dataURI) {
+      throw new Error(result.error || "Image generation failed");
+    }
+
+    image.src = result.dataURI;
+    image.style.display = "block";
+    status.textContent = "Image generated successfully!";
+
+  } catch (error) {
+    status.textContent = "Image generation failed. Please try again.";
+    console.error(error);
+  }
+      }
+  
 async function sendMessage() {
   const input = document.getElementById("user-message");
   
