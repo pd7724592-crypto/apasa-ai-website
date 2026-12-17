@@ -329,6 +329,33 @@ footer{text-align:center;color:#8290ac;padding:30px;font-size:12px}
   <div id="writer-result" style="white-space:pre-wrap;overflow-wrap:anywhere;"></div>
 
   </section>
+  <section id="translator-tool" hidden style="max-width:700px;margin:30px auto;padding:22px;background:#151b2d;border-radius:15px;color:white;">
+
+  <h2>🌐 AI Translator</h2>
+  <p>Translate text into another language.</p>
+
+  <textarea id="translator-text" rows="5" placeholder="Enter text here..." style="width:100%;padding:14px;"></textarea>
+
+  <p>From Language:</p>
+  <select id="translator-from">
+    <option>Hindi</option>
+    <option>English</option>
+  </select>
+
+  <p>To Language:</p>
+  <select id="translator-to">
+    <option>English</option>
+    <option>Hindi</option>
+  </select>
+
+  <button onclick="translateText()" style="padding:12px 20px;margin-top:12px;">Translate</button>
+
+  <p id="translator-status"></p>
+  <div id="translator-result" style="white-space:pre-wrap;"></div>
+
+  <button onclick="document.getElementById('translator-tool').hidden=true">Back</button>
+
+  </section>
 <section id="image-tool" hidden style="max-width:700px;margin:30px auto;padding:22px;background:#151b2d;border:1px solid #8055e8;border-radius:16px;color:white;">
   <h2>🎨 ÃPASA AI Image Generator</h2>
   <p>Describe the image you want to create.</p>
@@ -372,6 +399,13 @@ function choose(name) {
     section.scrollIntoView({ behavior: "smooth" });
     return;
   }
+  
+    if (name === "Translator") {
+    const section = document.getElementById("translator-tool");
+    section.hidden = false;
+    section.scrollIntoView({ behavior: "smooth" });
+    return;
+    }
   alert(name + " section is coming soon!");
 }
   
@@ -1032,6 +1066,44 @@ async function generateVoice() {
 
   } catch (error) {
     status.textContent = "AI Error: " + error.message;
+  }
+  }
+  async function translateText() {
+  const text = document.getElementById("translator-text").value.trim();
+  const from = document.getElementById("translator-from").value;
+  const to = document.getElementById("translator-to").value;
+  const status = document.getElementById("translator-status");
+  const result = document.getElementById("translator-result");
+
+  if (!text) {
+    status.textContent = "Please enter text first.";
+    return;
+  }
+
+  status.textContent = "Translating... Please wait.";
+  result.textContent = "";
+
+  try {
+    const response = await fetch("https://apasa-ai-backend.onrender.com/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: "Translate the following text from " + from + " to " + to + ". Return only the translation:\n\n" + text
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Translation failed");
+    }
+
+    result.textContent = data.reply;
+    status.textContent = "Translation completed!";
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
   }
   }
 </script>
