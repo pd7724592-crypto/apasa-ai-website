@@ -306,6 +306,29 @@ footer{text-align:center;color:#8290ac;padding:30px;font-size:12px}
   </p>
 
   </section>
+  <section id="writer-tool" hidden style="max-width:700px;margin:30px auto;padding:22px;background:#151b2d;border:1px solid #8055e8;border-radius:16px;color:white;">
+
+  <h2>✍️ ÃPASA AI Writer</h2>
+  <p>Let AI help you write anything!</p>
+
+  <textarea id="writer-prompt" rows="5"
+    placeholder="क्या लिखना चाहते हैं? यहाँ लिखें..."
+    style="width:100%;padding:14px;background:#090d19;color:white;border:1px solid #8055e8;border-radius:10px;">
+  </textarea>
+
+  <label>Language:</label>
+  <select id="writer-language">
+    <option value="Hindi">Hindi</option>
+    <option value="English">English</option>
+  </select>
+
+  <button onclick="generateWriter()">Generate Writing</button>
+  <button onclick="document.getElementById('writer-tool').hidden=true">Back</button>
+
+  <p id="writer-status"></p>
+  <div id="writer-result" style="white-space:pre-wrap;overflow-wrap:anywhere;"></div>
+
+  </section>
 <section id="image-tool" hidden style="max-width:700px;margin:30px auto;padding:22px;background:#151b2d;border:1px solid #8055e8;border-radius:16px;color:white;">
   <h2>🎨 ÃPASA AI Image Generator</h2>
   <p>Describe the image you want to create.</p>
@@ -343,7 +366,12 @@ function choose(name) {
     section.scrollIntoView({ behavior: "smooth" });
     return;
   }
-
+  if (name === "AI Writer") {
+    const section = document.getElementById("writer-tool");
+    section.hidden = false;
+    section.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
   alert(name + " section is coming soon!");
 }
   
@@ -964,6 +992,48 @@ async function generateVoice() {
     status.textContent = "AI Error: " + error.message;
   }
          }
+  async function generateWriter() {
+  const prompt = document.getElementById("writer-prompt").value.trim();
+  const language = document.getElementById("writer-language").value;
+  const status = document.getElementById("writer-status");
+  const result = document.getElementById("writer-result");
+
+  if (!prompt) {
+    status.textContent = "Please enter a topic first.";
+    return;
+  }
+
+  status.textContent = "AI is writing... Please wait.";
+  result.textContent = "";
+
+  try {
+    const response = await fetch(
+      "https://apasa-ai-backend.onrender.com/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: "Write a helpful, complete response in " +
+            language + " about: " + prompt
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Writing failed");
+    }
+
+    result.textContent = data.reply;
+    status.textContent = "Writing completed!";
+
+  } catch (error) {
+    status.textContent = "AI Error: " + error.message;
+  }
+  }
 </script>
 
 
