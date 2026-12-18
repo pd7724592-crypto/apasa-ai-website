@@ -1373,6 +1373,14 @@ border-radius:12px;
    <footer style="text-align:center;color:#a78bfa;padding:20px;">
   © 2026 ÃPASA AI | All Rights Reserved
   </footer>
-  
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("ÃPASA AI ready"))
+      .catch((error) => console.log("Service Worker Error:", error));
+  });
+}
+  </script>
 </body>
   </html>
