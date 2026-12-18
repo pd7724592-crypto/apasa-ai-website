@@ -400,6 +400,11 @@ document.getElementById('reply').textContent=q?'Your question: '+q+' — AI conn
 }
 
 function choose(name) {
+    if (name === "AI Chat") {
+    const section = document.getElementById("chat-section");
+    section.scrollIntoView({ behavior: "smooth" });
+    return;
+    }
   if (name === "AI Image") {
     const section = document.getElementById("image-tool");
     section.hidden = false;
