@@ -989,9 +989,11 @@ function addSpeakControls(container, text) {
   section.scrollIntoView({ behavior: "smooth" });
   }
 
-function closeVideoTool() {
-  document.getElementById("video-tool").hidden = true;
-}
+  function closeVideoTool() {
+  const section = document.getElementById("video-tool");
+  section.hidden = true;
+  section.style.display = "none";
+  }
 
 
 async function generateVideoPreview() {
