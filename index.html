@@ -991,18 +991,16 @@ function addSpeakControls(container, text) {
   });
 
   makeButton("⏸️ Pause", function() {
-    if (window.speechSynthesis.speaking) {
-      paused = true;
-      window.speechSynthesis.cancel();
-    }
-  });
+  paused = true;
+  window.speechSynthesis.pause();
+});
 
   makeButton("▶️ Resume", function() {
-    if (paused) {
-      paused = false;
-      speakFrom(lastCharIndex);
-    }
-  });
+  if (paused) {
+    paused = false;
+    window.speechSynthesis.resume();
+  }
+});
 
   makeButton("⏹️ Stop", function() {
     window.speechSynthesis.cancel();
