@@ -721,6 +721,7 @@ function openChat(id) {
     } else {
       item.innerHTML = "🤖 ÃPASA AI: " + formatAnswer(msg.message);
       chatBox.appendChild(item);
+      addSpeakControls(chatBox, msg.message);
 
       const copyButton = document.createElement("button");
       copyButton.textContent = "📋 Copy";
