@@ -1,0 +1,11 @@
+
+{
+  "name": "ÃPASA AI",
+  "short_name": "ÃPASA AI",
+  "description": "Your AI World",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d19",
+  "theme_color": "#090d19",
+  "orientation": "portrait"
+}
