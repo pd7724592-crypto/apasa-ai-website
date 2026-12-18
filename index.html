@@ -921,6 +921,59 @@ function formatAnswer(text) {
 
   return text;
 }
+  
+function addSpeakControls(container, text) {
+  const controls = document.createElement("div");
+  controls.style.cssText =
+    "display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 15px;";
+
+  const language = document.createElement("select");
+  language.innerHTML =
+    '<option value="hi-IN">हिंदी आवाज़</option>' +
+    '<option value="en-IN">English Voice</option>';
+  language.style.cssText =
+    "padding:8px;background:#252d45;color:white;border:1px solid #555;border-radius:8px;";
+
+  function makeButton(label, action) {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.style.cssText =
+      "padding:8px 12px;background:#493b80;color:white;border:0;border-radius:8px;";
+    button.onclick = action;
+    controls.appendChild(button);
+  }
+
+  makeButton("🔊 Listen", function() {
+    if (!("speechSynthesis" in window)) {
+      alert("आपके browser में voice support उपलब्ध नहीं है।");
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(
+      String(text).replace(/[#*_`]/g, " ")
+    );
+    utterance.lang = language.value;
+    window.speechSynthesis.speak(utterance);
+  });
+
+  makeButton("⏸️ Pause", function() {
+    window.speechSynthesis.pause();
+  });
+
+  makeButton("▶️ Resume", function() {
+    window.speechSynthesis.resume();
+  });
+
+  makeButton("⏹️ Stop", function() {
+    window.speechSynthesis.cancel();
+  });
+
+  controls.insertBefore(language, controls.firstChild);
+  container.appendChild(controls);
+}
+
   function openVideoTool() {
   const section = document.getElementById("video-tool");
 
