@@ -1143,6 +1143,7 @@ async function generateVoice() {
     }
 
     result.textContent = data.reply;
+    addSpeakControls(result, data.reply);
     status.textContent = "Writing completed!";
 
   } catch (error) {
