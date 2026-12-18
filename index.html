@@ -1219,6 +1219,7 @@ async function generateVoice() {
     }
 
     result.textContent = data.reply;
+    addSpeakControls(result, data.reply);
     status.textContent = "Answer completed!";
   } catch (error) {
     status.textContent = "Error: " + error.message;
