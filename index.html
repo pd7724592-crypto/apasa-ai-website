@@ -999,6 +999,10 @@ function addSpeakControls(container, text) {
   if (paused) {
     paused = false;
     window.speechSynthesis.resume();
+
+    if (!window.speechSynthesis.speaking) {
+      speakFrom(lastCharIndex);
+    }
   }
 });
 
