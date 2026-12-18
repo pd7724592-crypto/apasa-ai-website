@@ -519,6 +519,7 @@ chatBox.scrollTop = chatBox.scrollHeight;
     }
 
     aiText.innerHTML = "🤖 ÃPASA AI: " + formatAnswer(data.reply);
+    addSpeakControls(chatBox, data.reply);
     chatBox.scrollTop = chatBox.scrollHeight;
 const copyButton = document.createElement("button");
 copyButton.textContent = "📋 Copy";
