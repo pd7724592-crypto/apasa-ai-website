@@ -1035,6 +1035,10 @@ body: JSON.stringify({
       "Video format: " + format + "\n\n" +
       data.storyboard;
 
+    addSpeakControls(
+  status,
+  "Video format: " + format + ". " + data.storyboard
+);
   } catch (error) {
     status.textContent =
       "AI Error: " + error.message;
