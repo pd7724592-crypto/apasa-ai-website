@@ -7,5 +7,7 @@
   "background_color": "#090d19",
   "theme_color": "#090d19",
   "orientation": "portrait",
-  "id": "/apasa-ai-website/"
+  "id": "/apasa-ai-website/",
+  "scope": "/apasa-ai-website/",
+  "lang": "en"
 }
