@@ -1,7 +1,8 @@
+
 {
   "name": "ÃPASA AI",
   "short_name": "ÃPASA",
-  "description": "Your AI World – Chat, Study, Images, Voice and more.",
+  "description": "Your AI World - Chat, Study, Images, Voice and more.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#090d19",
@@ -9,5 +10,17 @@
   "orientation": "portrait",
   "id": "/apasa-ai-website/",
   "scope": "/apasa-ai-website/",
-  "lang": "en"
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
